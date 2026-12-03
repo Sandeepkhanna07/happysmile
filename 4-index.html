@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HappySmile: enquiry to appointment (fictional sample)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#1c2321;--mute:#66706c;--line:#e4e8e5;--acc:#0d6b5c;--soft:#e3f1ec;--warn:#b4441c;--warns:#fbece5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101514;--card:#181e1c;--ink:#edf2ef;--mute:#9aa6a1;--line:#2a3330;--acc:#4fc3a8;--soft:#173028;--warn:#f08a5d;--warns:#2e1d15}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1080px;margin:0 auto;padding:18px 24px}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:18px}.brand i{font-style:normal;color:var(--acc)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:999px;font-size:14px;color:var(--mute);font-weight:500}
+.seg button[aria-current=page]{background:var(--ink);color:var(--bg)}
+.wy{border:1px solid var(--line);background:none;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--mute)}
+.wy[aria-pressed=true]{background:var(--soft);color:var(--acc);border-color:var(--acc)}
+.pg{display:none}.pg.on{display:block}
+.note{display:none;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft);color:var(--acc);font-size:13.5px;line-height:1.4}
+body.why .note{display:block}
+/* patient */
+.pt{max-width:480px;margin:0 auto;padding:8px 24px 64px}
+.when{color:var(--mute);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 28px;box-shadow:0 8px 40px rgba(0,0,0,.05)}
+h1{font-size:32px;line-height:1.1;letter-spacing:-.03em;margin:0 0 8px;font-weight:700}
+.sub{color:var(--mute);margin:0 0 28px}
+.fl{margin:0 0 24px}.fl>span{display:block;font-size:14px;font-weight:600;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip.pain[aria-pressed=true]{border-color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn);color:var(--warn)}
+input[type=text],input[type=tel],input[type=date]{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:13px 14px;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px;cursor:pointer}
+.opt input{position:absolute;opacity:0}
+.opt b{font-weight:600;display:block}.opt small{color:var(--mute);font-size:14px}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.urgent{display:none;background:var(--warns);color:var(--warn);border-radius:14px;padding:14px 16px;margin:0 0 24px;font-size:15px}
+.urgent.show{display:block}
+.btn{width:100%;border:0;background:var(--ink);color:var(--bg);border-radius:14px;padding:15px;font-weight:600;font-size:16px}
+.btn[disabled]{opacity:.28;cursor:not-allowed}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line);width:auto;padding:10px 16px;font-weight:500;font-size:15px}
+.fine{font-size:13.5px;color:var(--mute);margin:14px 0 0;text-align:center}
+.link{background:none;border:0;padding:10px 6px;margin:-10px -6px;text-decoration:underline;color:inherit}
+.done{display:none}.done.show{display:block}.form.hide{display:none}
+.tl{list-style:none;margin:28px 0;padding:0}
+.tl li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.tl b{font-weight:600}.tl span{color:var(--mute)}
+.tl li.now b{color:var(--acc)}
+/* desk */
+.app{max-width:1080px;margin:0 auto;padding:0 24px 64px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px}
+.q h2{font-size:22px;letter-spacing:-.02em;margin:4px 0 14px}
+.qi{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:16px;padding:14px 16px;margin-bottom:6px}
+.qi.on{background:var(--card);border-color:var(--line);box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.qi .r{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;align-items:center}
+.qi b{font-weight:600}.qi small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.tag{font-size:12.5px;border-radius:999px;padding:2px 10px;background:var(--line);color:var(--mute);white-space:nowrap;font-weight:500}
+.tag.a{background:var(--warns);color:var(--warn)}.tag.g{background:var(--soft);color:var(--acc)}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 32px 28px;min-width:0}
+.sheet h1{font-size:28px;margin:0}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;align-items:flex-start}
+.brief{font-size:18px;line-height:1.4;margin:14px 0 22px;letter-spacing:-.01em}
+.rows>div{display:grid;grid-template-columns:170px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.rows .k{color:var(--mute);font-size:14.5px}.unk{color:var(--mute)}
+.held{border-radius:16px;padding:16px 18px;margin:22px 0;background:var(--soft)}
+.held.none{background:var(--bg);color:var(--mute)}
+.held b{display:block;font-weight:600}
+.player{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 4px}
+.pl{display:flex;align-items:center;gap:14px}
+.play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:14px}
+.bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.pl small{color:var(--mute);font-size:13.5px}
+.tr{overflow-x:hidden;margin-top:12px;border-top:1px solid var(--line);padding-top:12px;max-height:210px;overflow:auto}
+.tr p{margin:0 0 10px;font-size:15px;color:var(--mute)}.tr p b{font-weight:600;color:var(--ink);margin-right:6px}
+.tr p.on{color:var(--ink);background:var(--soft);border-radius:8px;padding:6px 8px;margin-left:-8px;margin-right:-8px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.acts .btn{width:auto;padding:13px 20px}
+.out{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 22px}.out>b{font-weight:600;font-size:17px}.out p{margin:4px 0 14px;color:var(--mute)}.out ol{list-style:none;margin:0;padding:0}.out li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:7px 0;font-size:14.5px;border-top:1px solid var(--line)}.out li span{color:var(--mute)}
+.src{cursor:pointer}.src:hover .k{color:var(--acc)}.cp{display:block;font-style:normal;font-size:13px;color:var(--acc);margin-top:2px}
+.mt{display:flex;gap:4px;background:var(--bg);border-radius:999px;padding:3px;width:max-content;margin-bottom:12px}.mt button{border:0;background:none;padding:6px 16px;border-radius:999px;font-size:14px;color:var(--mute);font-weight:500}.mt button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}.cap{margin:10px 0 0;font-size:15px;min-height:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.stats strong{display:block;font-size:24px;letter-spacing:-.02em}.stats span{font-size:13.5px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.show{opacity:1}
+.foot{max-width:1080px;margin:0 auto;padding:0 24px 40px;color:var(--mute);font-size:13px}
+@media(max-width:860px){.app{grid-template-columns:1fr}.rows>div{grid-template-columns:1fr;gap:2px}.stats{grid-template-columns:1fr 1fr}.sheet{padding:24px 20px}}
+@media(max-width:560px){.top{padding:14px 16px;flex-wrap:wrap}.pt{padding:4px 16px 48px}.card{padding:24px 20px}.two{grid-template-columns:1fr}.app{padding:0 16px 48px}}
+.memo{max-width:720px;margin:0 auto;padding:8px 24px 64px}.memo h2{font-size:20px;letter-spacing:-.02em;margin:32px 0 8px}.memo p{margin:0 0 10px}.dl{list-style:none;margin:28px 0 0;padding:0}.dl li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:18px 0;border-top:1px solid var(--line)}.dl i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--acc);font-size:13px;font-weight:600;display:grid;place-items:center}.dl b{font-weight:600;font-size:17px}.dl p{margin:4px 0 0;color:var(--mute)}@media(max-width:560px){.top{gap:8px}.seg button{padding:7px 10px;font-size:13px}.memo{padding:4px 16px 48px}}.demo{border:1px dashed var(--acc);border-radius:14px;padding:14px 16px;margin:0 0 16px}.demo label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;font:inherit;color:inherit}.nx{border:1px solid var(--acc);background:var(--soft);border-radius:16px;padding:18px 20px;margin:0 0 14px}.nx.ok{background:var(--card);border-color:var(--line)}.nx small{display:block;color:var(--acc);font-weight:600;font-size:13px;margin-bottom:4px}.nx b{font-size:18px;font-weight:600;letter-spacing:-.01em}.nx>p{margin:4px 0 0;color:var(--mute);font-size:14.5px}.nx .acts{margin-top:14px}.nx .demo{background:var(--card)}.pick{margin:4px 0 8px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header class="top">
+ <span class="brand">Happy<i>Smile</i></span>
+ <nav class="seg" aria-label="Screens"><button data-p="a" aria-current="page">1 Patient</button><button data-p="b">2 Front desk</button><button data-p="c">3 Design decisions</button></nav>
+ <button class="wy" id="wy" aria-pressed="false">Show why</button>
+</header>
+
+<main class="pg on" id="pg-a"><div class="pt">
+ <p class="when">11:04 am. She is on her phone, wondering about braces.</p>
+ <div class="card">
+  <div class="form" id="form">
+   <h1>Hear from us in two minutes.</h1>
+   <p class="sub">Tell us what you need. We’ll take it from there.</p>
+   <div class="fl"><span>What is it about?</span>
+    <div class="chips" id="treat">
+     <button type="button" class="chip pain" aria-pressed="false">Toothache</button>
+     <button type="button" class="chip" aria-pressed="false">Braces</button>
+     <button type="button" class="chip" aria-pressed="false">Whitening</button>
+     <button type="button" class="chip" aria-pressed="false">Implants</button>
+     <button type="button" class="chip" aria-pressed="false">Something else</button>
+    </div>
+    <p class="note">One tap replaces the first question on the call. A toothache gets the assistant call straight away, and a person joins if needed.</p></div>
+   <div class="urgent" id="urgent"><b>Pain shouldn’t wait.</b> The assistant calls right away and a person joins if needed. The clinic team can see it is a toothache.</div>
+   <div class="two">
+    <div class="fl"><span>First name</span><input type="text" id="nm" autocomplete="given-name" placeholder="Neha"></div>
+    <div class="fl"><span>Pin code</span><input type="text" id="pin" inputmode="numeric" maxlength="6" placeholder="411001"></div>
+   </div>
+   <div class="fl"><span>Mobile number</span><input type="tel" id="ph" autocomplete="tel" placeholder="98xxx xxxxx">
+    <p class="note">Name, pin code, number. Anything more is asked on the call, where it feels like talking, not a form. Pin code picks the clinic they can walk into.</p></div>
+   <div class="fl" id="howf"><span>How should we reach you?</span>
+    <label class="opt" data-v="ai"><input type="radio" name="how"><b>Call me now</b></label>
+    
+    <label class="opt" data-v="human"><input type="radio" name="how"><b>A person, please</b></label>
+    <label class="opt" data-v="sched"><input type="radio" name="how"><b>Call me at a time I pick</b></label>
+    <label class="opt" data-v="pai" style="display:none"><input type="radio" name="how"><b>Call me now</b></label>
+    <div class="pick" id="pick" style="display:none"><div class="two"><div class="fl"><span>Day</span><input type="date" id="sd"></div><div class="fl"><span>Time</span><select id="stm"></select></div></div><p class="fine err" id="sperr" style="text-align:left;color:var(--warn)"></p><p class="fine" style="text-align:left">Calls are made 9 am to 7 pm, Monday to Saturday. Sample hours, fictional.</p><p class="note">People who enquire at night or at work can choose when to be called. The picker only offers the clinic’s calling hours and times still ahead.</p></div>
+    <p class="note">Nothing is pre-selected, so the AI call is a choice, not something done to them. The person option answers the front desk’s worry.</p></div>
+   <button class="btn" id="go" disabled>Get in touch</button>
+   <p class="fine">The assistant says it’s an AI in its first sentence. Say “person” at any point and the clinic takes over. By continuing you agree to this call being recorded, so the clinic team can hear what you said.</p>
+  </div>
+  <div class="done" id="done" aria-live="polite">
+   <h1 id="dt"></h1><p class="sub" id="ds"></p>
+   <ul class="tl">
+    <li class="now"><b>Now</b><span id="d1"></span></li>
+    <li><b>On the call</b><span id="d2"></span></li>
+    <li><b>Afterwards</b><span>The clinic team sees everything you said. Nobody asks you twice.</span></li>
+   </ul>
+   <p class="note" style="margin-top:0">The demo control is the only thing here a patient would not see. The moment after tapping is when people wonder if it worked, so it says when, who, and what follows.</p>
+   <div class="demo" id="demo"><label for="outcome">Demo only: choose how the call goes</label><select id="outcome"><option value="consult">Agrees to a consultation (booked directly)</option><option value="admin">Asks about hours or the consultation fee, then books</option><option value="cost" selected>Asks what the treatment will cost</option><option value="clinical">Asks which treatment is right</option><option value="pain">Mentions severe pain</option><option value="unr">Does not answer</option><option value="human">Asks for a person</option></select><p class="fine" style="text-align:left">Not part of what a patient sees. It lets you watch this exact enquiry reach the front desk.</p></div><div class="acts"><button class="btn" id="toDesk" style="width:100%">See what the clinic sees</button></div>
+   <p class="fine"><button class="link" id="sw">I’d rather a person called me</button> &nbsp;&nbsp; <button class="link" id="again">Start over</button></p>
+  </div>
+ </div>
+ <p class="fine">Fictional sample. No real calls, calendar or patient data.</p>
+</div></main>
+
+<main class="pg" id="pg-b"><div class="app">
+ <aside class="q"><h2>Clinic 4, today</h2><p class="when">Every enquiry is visible. Only exceptions need you.</p><div class="mt" id="ft"></div><div id="ql"></div><button class="btn alt" id="rs" style="margin-top:8px">Reset sample data</button>
+  <p class="note">Ordered by urgency, then age: pain first, then anything that needs a person, then what is done. “Not reached” shows where the assistant failed after two tries, never a third.</p></aside>
+ <section class="sheet" id="sheet"></section>
+</div></main>
+<main class="pg" id="pg-c"><div class="memo"><h1>Design decisions</h1><p class="sub">Fictional scenario.</p><ol class="dl"><li id="dec1"><i>1</i><div><b>Faster is not necessarily better</b><p>People called within five minutes convert 3x better, but I don’t know whether speed is the reason. I would test that rather than assume it. Someone enquiring during work may prefer a call later, which is why the product offers that choice.</p></div></li><li id="dec2"><i>2</i><div><b>Build around existing conversations</b><p>I would spend time with receptionists and doctors before designing the assistant’s questions. They already know what patients ask, what information matters and when a conversation needs a person.</p></div></li><li id="dec3"><i>3</i><div><b>Make the conversation feel human</b><p>The conversation should feel like talking to a person, even when the patient knows it is AI. A natural voice makes the experience better. Hiding its identity is unnecessary.</p></div></li><li id="dec4"><i>4</i><div><b>Visibility without additional work</b><p>Every enquiry reaches the front desk, but not every enquiry requires their attention. The assistant books routine consultations independently. Staff can review conversations, verify information and change bookings whenever needed.</p></div></li><li id="dec5"><i>5</i><div><b>Know when to stop</b><p>The assistant works within clinic-approved information and booking rules. Treatment pricing, clinical questions and uncertainty go to a person. The proposed toothache workflow, where the assistant calls right away, books while talking to the patient and connects a person if needed, would need to be validated by dentists before going live. The assistant should never promise something the clinic cannot deliver. Patients who phone the clinic directly still reach reception, as today.</p></div></li></ol></div></main>
+<p class="foot">Sandeep Khanna. A fictional scenario: every name, time and number here is made up.</p>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var U=['Not known'];
+var leads=[
+{id:1,at:664,phone:'98765 43001',n:'Neha',t:'Braces',tm:'11:04 am',st:'needs',sub:'called 11:06 am',clinic:'Clinic 4, pin 411001',how:'AI call, 2 minutes after request',
+ brief:'Wants braces, nervous about pain, asked about cost. Saturday 11:00 is held for her after she said yes.',
+ f:[['Wants to come in','Saturday morning'],['Seen a dentist before','Yes, last year. Braces never came up.'],['Worried about','“Whether it will hurt, and the cost”'],['Budget'],['Other clinics asked']],
+ slot:'Saturday 11:00, Clinic 4',held:1,len:'2:40',src:{'Wants to come in':5,'Seen a dentist before':3,'Worried about':5},cap:[null,'Treatment: braces',null,'Seen a dentist before: yes',null,'Wants to come in, worries: pain and cost','Cost handed to you','Agreed to the hold',null],out:{h:'Handed over to you: she asked about cost',w:'The assistant doesn’t quote treatment prices, so it stopped, asked if she wanted Saturday 11:00 held, and held it when she said yes. It then passed the call to your team.',s:[['0:00','Answered after 2 rings'],['0:06','Said it’s an AI, offered a person'],['0:20','Confirmed braces'],['0:41','Asked about past dentist visits'],['1:20','Offered a time, she chose Saturday morning'],['2:05','Cost question: stopped, asked if she wanted Saturday 11:00 held'],['2:25','She said yes, slot held'],['2:40','Call ended, sheet filled in']]},
+ call:[['Assistant','Hi Neha, this is the HappySmile assistant. I’m an AI, and I can pass you to a person at any point. You asked about braces. Is that for you?'],['Neha','Yes, for me.'],['Assistant','Have you seen a dentist about it before?'],['Neha','Yes, last year. They didn’t really say anything about braces.'],['Assistant','When would you like to come in?'],['Neha','Saturday morning. Will it hurt? And can someone tell me about the cost first?'],['Assistant','I can’t quote treatment prices, the clinic team will call you about that. Shall I hold Saturday 11:00 for you?'],['Neha','Yes, please.'],['Assistant','Done. I’ve held Saturday 11:00 for you. Nothing is booked until the clinic team confirms.']]},
+{id:2,at:652,phone:'98765 43002',n:'Ravi',t:'Toothache',tm:'10:52 am',st:'pain',sub:'swelling: call now',clinic:'Clinic 4, pin 411004',how:'AI call, 2 minutes after request',
+ brief:'Toothache with swelling and a fever. The assistant stopped and handed over. Call him now.',len:'1:10',src:{'Swelling, fever, breathing trouble':3},cap:[null,null,null,'Swelling, fever, breathing trouble: yes'],out:{h:'Stopped: possible urgent toothache',w:'The assistant stopped at once and moved this to the top of your list. It gives no medical advice.',s:[['0:00','Answered'],['0:06','Said it’s an AI, said it’s recorded'],['0:35','Swelling and fever mentioned: stopped, moved to top'],['1:10','Call ended']]},f:[['Wants to come in'],['Swelling, fever, breathing trouble','Yes, said so'],['Budget']],slot:null,
+ call:[['Assistant','Hi Ravi, this is the HappySmile assistant. I’m an AI, and I can pass you to a person at any point. This call is recorded so the clinic team can hear it. You asked about a toothache. Is that right?'],['Ravi','Yes.'],['Assistant','Before I book: do you have swelling in your face or neck, a fever, or trouble breathing or swallowing?'],['Ravi','Yes, my face is swollen and I have a fever.'],['Assistant','Thank you for telling me. I’m passing this to the clinic team now and a person will call you straight away. If breathing or swallowing is hard, please go to the nearest hospital now.']]},
+{id:3,at:708,phone:'98765 43003',n:'Arjun',t:'Whitening',tm:'11:48 am',st:'done',by:1,sub:'booked by the assistant',clinic:'Clinic 4, pin 411004',how:'AI call, 2 minutes after request',
+ brief:'Whitening, Thursday evening. Booked by the assistant. Nothing needed from you.',f:[['Wants to come in','Thursday evening'],['Seen a dentist before','Yes, six months ago'],['Budget']],slot:'Thursday 18:00, Clinic 4',len:'1:55',out:{h:'Booked by the assistant: nothing needed from you',w:'A straightforward call: he agreed, the slot came from the clinic’s approved list, no treatment-price question, nothing clinical, no pain. You can change or cancel it.',s:[['0:00','Answered after 1 ring'],['0:05','Said it’s an AI'],['0:12','Confirmed whitening'],['0:40','He chose Thursday evening, booked from approved slots'],['1:55','Call ended']]},
+ call:[['Assistant','Hi Arjun, this is the HappySmile assistant. I’m an AI. You asked about whitening. Is that right?'],['Arjun','Yes.'],['Assistant','When would you like to come in?'],['Arjun','Thursday evening works.'],['Assistant','Thursday 18:00 is open at Clinic 4. Shall I book it?'],['Arjun','Yes, please.'],['Assistant','Booked for Thursday 18:00. The clinic team can change it if needed.']]},
+{id:4,at:552,phone:'98765 43004',n:'Meera',t:'Implants',tm:'9:12 am',st:'unr',sub:'2 tries, no answer',clinic:'Clinic 4, pin 411014',how:'AI call, 2 tries, no answer',
+ brief:'Implants. Two calls went unanswered. She is waiting for you.',out:{h:'Not reached after two tries',w:'No voicemail was left and no third call will be made. She asked to be contacted, so a person should try.',s:[['9:12 am','Call 1, rang out'],['9:42 am','Call 2, rang out'],['9:43 am','Moved to your list']]},f:[['Wants to come in'],['Seen a dentist before'],['Budget']],slot:null}
+];
+var SL=[['Friday 10:30, Clinic 4','Friday morning'],['Saturday 11:00, Clinic 4','Saturday morning'],['Saturday 12:30, Clinic 4','Saturday morning'],['Monday 10:00, Clinic 4','Monday morning'],['Thursday 18:00, Clinic 4','Thursday evening']];
+function freeSlots(me){return SL.filter(function(x){return !leads.some(function(y){return y!==me&&y.slot===x[0]})})}
+function nextAt(){return leads.reduce(function(m,x){return Math.max(m,x.at||0)},0)+1}
+function p2(n){return ('0'+n).slice(-2)}
+function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function fmtD(d){return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+function t12(t){var h=+t.slice(0,2),m=t.slice(3,5);return (h%12||12)+':'+m+(h<12?' am':' pm')}
+function openDay(d){d=new Date(d.getTime());while(d.getDay()===0)d.setDate(d.getDate()+1);return d}
+(function(){var d=openDay(new Date(Date.now()+864e5));d.setHours(10,0,0,0);var lb=fmtD(d)+', 10:00 am';leads.push({id:5,at:520,phone:'98765 43005',n:'Aman',t:'Whitening',tm:'8:40 am',st:'sched',sub:'call scheduled '+lb,clinic:'Clinic 4, pin 411004',how:'AI call scheduled for '+lb,brief:'Asked for a call on '+lb+'. The assistant calls then. Nothing needed before that.',f:[['Wants to come in'],['Seen a dentist before'],['Budget']],slot:null,ts:d.getTime(),sched:lb,pend:'consult'})})();
+var OPT_STD='';var simMin=670;function simTm(){var m=simMin;simMin+=3;return t12(p2(Math.floor(m/60))+':'+p2(m%60))}
+var seed0=JSON.stringify(leads);var filt="all",lastH=null;var sel=1,nid=6,T={pend:['Call due',''],sched:['Call scheduled','g'],closed:['Closed, not reached',''],needs:['Needs you','a'],pain:['Pain','a'],done:['Booked','g'],unr:['Not reached',''],calling:['You’re calling','']};
+function tag(l){var t=T[l.st];return '<span class="tag '+t[1]+'">'+(l.st==='done'&&l.by?'Booked by assistant':t[0])+'</span>'+(l.st==='done'&&l.t==='Toothache'?' <span class="tag a">Toothache</span>':'')}
+function toast(m){var e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('show')},2400)}
+function get(i){return leads.filter(function(l){return l.id===i})[0]}
+function show(p){$$('.pg').forEach(function(e){e.classList.toggle('on',e.id==='pg-'+p)});$$('.seg button').forEach(function(b){if(b.dataset.p===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(p==='b')render();stop();window.scrollTo(0,0)}
+$$('.seg button').forEach(function(b){b.onclick=function(){show(b.dataset.p)}});
+$('#wy').onclick=function(){var o=document.body.classList.toggle('why');this.setAttribute('aria-pressed',o);this.textContent=o?'Hide why':'Show why'};
+/* patient */
+var treat=null,how=null;
+function buildTimes(){var v=$('#sd').value,sel=$('#stm'),e=$('#sperr'),o=[];e.textContent='';if(v){var d=new Date(v+'T00:00:00');if(isNaN(d)||iso(d)<iso(new Date())){e.textContent='Pick today or a later day.'}else if(d.getDay()===0){e.textContent='We call Monday to Saturday. Please pick another day.'}else{for(var m=540;m<=1110;m+=30){var t=p2(Math.floor(m/60))+':'+p2(m%60);if(iso(d)===iso(new Date())&&new Date(v+'T'+t+':00').getTime()<Date.now()+10*60000)continue;o.push(t)}if(!o.length)e.textContent='No calling times left today. Pick another day.'}}
+ var keep=sel.value;sel.innerHTML=o.map(function(t){return '<option value="'+t+'">'+t12(t)+'</option>'}).join('');if(o.indexOf(keep)>=0)sel.value=keep}
+function schedOk(){var v=$('#sd').value,t=$('#stm').value;if(!v||!t)return false;var d=new Date(v+'T'+t+':00');return !isNaN(d)&&d.getDay()!==0&&d.getTime()>Date.now()+9*60000&&d.getHours()>=9&&d.getTime()<Date.now()+15*864e5}
+function initPick(){var n=new Date();$('#sd').min=iso(n);$('#sd').max=iso(new Date(n.getTime()+14*864e5));$('#sd').value=iso(openDay(new Date(n.getTime()+864e5)));buildTimes();$('#stm').value='10:00'}
+function chk(){var pain=treat==='Toothache';$('#howf').style.display='block';$$('.opt').forEach(function(o){var pv=o.dataset.v==='pai';o.style.display=(pain?pv:!pv)?'block':'none'});$('#urgent').classList.toggle('show',pain);$('#pick').style.display=(!pain&&how==='sched')?'block':'none';var ok=treat&&$('#nm').value.trim()&&$('#ph').value.replace(/\D/g,'').length>=10&&(how&&(how!=='sched'||schedOk()));$('#go').disabled=!ok}
+$$('#treat .chip').forEach(function(b){b.onclick=function(){$$('#treat .chip').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');var wp=treat==='Toothache',np=b.textContent==='Toothache';if(wp!==np){how=null;$$('.opt').forEach(function(x){x.classList.remove('sel');x.querySelector('input').checked=false})}treat=b.textContent;chk()}});
+$$('.opt').forEach(function(o){o.onclick=function(){$$('.opt').forEach(function(x){x.classList.remove('sel')});o.classList.add('sel');o.querySelector('input').checked=true;how=o.dataset.v;chk()}});
+$('#nm').oninput=$('#ph').oninput=chk;$('#sd').onchange=$('#sd').oninput=function(){buildTimes();chk()};$('#stm').onchange=chk;initPick();OPT_STD=$('#outcome').innerHTML;
+var M={painai:['We’ll call you in about 2 minutes.','The assistant asks about swelling, fever and breathing, then books your appointment while you talk.','If anything sounds serious, or you ask, a person takes over at once.'],ai:['We’ll call you in about 2 minutes.','The HappySmile assistant calls and says it’s an AI first.','A few short questions about what you need, then a time or a handover.'],human:['The clinic team will call you.','A person from your nearest clinic. It may take longer than the assistant.','They already know what you asked about.'],pain:['The clinic team will call you.','A person from your nearest clinic.','They already know it’s a toothache.']};
+var mine=null;
+function sent(h){lastH=h;$('#outcome').innerHTML=h==='painai'?'<option value="pbook" selected>No swelling, fever or breathing trouble: books the earliest slot</option><option value="pserious">Swelling, fever or breathing trouble: a person takes over at once</option><option value="phuman">Asks for a person: connected</option>':OPT_STD;$('#demo').style.display=(h==='ai'||h==='sched'||h==='painai')?'block':'none';$('#toDesk').textContent=(h==='ai'||h==='painai')?'Simulate the call, then see the front desk':h==='sched'?'See the scheduled call at the front desk':'See what the clinic sees';var m=M[h];$('#dt').textContent=m[0];$('#ds').textContent=m[1];$('#d1').textContent='Request received.';$('#d2').textContent=m[2];$('#form').classList.add('hide');$('#done').classList.add('show');$('#sw').parentElement.style.display=(h==='human'||h==='pain')?'none':'block'}
+$('#go').onclick=function(){var pain=treat==='Toothache',h=pain?(how==='pai'?'painai':'pain'):how,d=new Date(),hh=d.getHours(),mm=('0'+d.getMinutes()).slice(-2),pin=$('#pin').value.trim();
+ var l={id:nid++,at:nextAt(),n:$('#nm').value.trim(),t:treat,tm:simTm(),phone:$('#ph').value.trim(),st:(h==='human'||pain)?(pain?'pain':'needs'):'needs',sub:h==='ai'?'call due in 2 minutes':pain?'asked for a person':'asked for a person',clinic:'Clinic 4'+(pin?', pin '+pin:''),how:h==='ai'?'AI call requested':pain?'Pain route, straight to a person. No AI call.':'Asked for a person. No call made.',brief:pain?'Toothache. Call first.':'Just asked. This sample doesn’t simulate the call, so only what was typed is here.',f:[['Wants to come in'],['Seen a dentist before'],['Budget']],slot:null};
+if(h==='ai')l.st='pend';
+if(h==='painai'){l.st='pend';l.sub='call due in 2 minutes';l.how='AI call requested';l.brief='Toothache. Asked for the assistant to call and book.';l.pend='pbook'}
+if(h==='sched'){var sd=new Date($('#sd').value+'T'+$('#stm').value+':00'),lb=fmtD(sd)+', '+t12($('#stm').value);l.st='sched';l.ts=sd.getTime();l.sched=lb;l.pend=null;l.sub='call scheduled '+lb;l.how='AI call scheduled for '+lb;l.brief='Asked for a call on '+lb+'. The assistant calls then. Nothing needed before that.';M.sched=['We’ll call you on '+lb+'.','The HappySmile assistant calls then and says it’s an AI first.','A few short questions about what you need, then a time or a handover.']}
+ leads.unshift(l);mine=l.id;sel=l.id;sent(h)};
+$('#sw').onclick=function(){var l=get(mine);if(l){l.how='Asked for a person. No call made.';l.sub='asked for a person';l.st=l.t==='Toothache'?'pain':'needs';l.ts=null;l.sched=null;l.pend=null;if(l.t==='Toothache'){l.how='Pain route, straight to a person. No AI call.';l.brief='Toothache. Call first.'}}sent(l&&l.t==='Toothache'?'pain':'human')};
+$('#toDesk').onclick=function(){var l=get(mine);if(l&&(lastH==='ai'||lastH==='painai'))applyOut(l,$('#outcome').value);if(l&&lastH==='sched')l.pend=$('#outcome').value;if(l)sel=l.id;filt='all';show('b')};
+$('#rs').onclick=function(){simMin=670;stop();leads=JSON.parse(seed0);nid=6;sel=1;filt='all';cm='listen';$('#again').onclick();$('#outcome').innerHTML=OPT_STD;$('#outcome').value='cost';lastH=null;$('#demo').style.display='none';render();toast('Sample data reset.')};
+$('#again').onclick=function(){$('#form').classList.remove('hide');$('#done').classList.remove('show');$$('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});$$('.opt').forEach(function(x){x.classList.remove('sel');x.querySelector('input').checked=false});['#nm','#pin','#ph'].forEach(function(s){$(s).value=''});treat=how=mine=null;chk()};
+var _ag=$('#again').onclick;$('#again').onclick=function(){_ag();initPick();chk()};
+/* audio */
+var pl=null,cm='listen';
+function stop(){if(window.speechSynthesis)speechSynthesis.cancel();if(pl){clearTimeout(pl.t);pl=null}var b=$('#play');if(b){b.textContent='Play';b.setAttribute('aria-label','Play call')}$$('.tr p').forEach(function(p){p.classList.remove('on')});var f=$('#fill');if(f)f.style.width='0';var cp=$('#cap');if(cp)cp.textContent=''}
+function play(l){if(pl){stop();return}var i=0,ps=$$('.tr p');pl={};$('#play').textContent='Stop';
+ (function next(){if(!pl)return;if(i>=l.call.length){stop();return}ps.forEach(function(p,k){p.classList.toggle('on',k===i)});ps[i].scrollIntoView({block:'nearest'});$('#cap').textContent=l.call[i][0]+': '+l.call[i][1];$('#fill').style.width=((i+1)/l.call.length*100)+'%';var tx=l.call[i][1],a=l.call[i][0]==='Assistant',go=function(){i++;next()};
+  if(window.speechSynthesis&&window.SpeechSynthesisUtterance){var u=new SpeechSynthesisUtterance(tx);u.pitch=a?1.15:.9;u.rate=1.02;u.onend=go;u.onerror=go;speechSynthesis.speak(u)}else pl.t=setTimeout(go,Math.max(1500,tx.length*55))})()}
+function applyOut(l,o){var n=l.n,tl=l.t.toLowerCase();
+ var intro=['Assistant','Hi '+n+', this is the HappySmile assistant. I’m an AI, and I can pass you to a person at any point. This call is recorded so the clinic team can hear it. You asked about '+tl+'. Is that right?'];
+ l.held=0;l.slot=null;l.src=null;l.cap=null;l.len='1:30';l.call=null;l.f=[['Wants to come in'],['Seen a dentist before'],['Budget']];l.how='AI call, 2 minutes after request';
+ if((o==='consult'||o==='admin')&&!freeSlots(l).length){l.st='needs';l.sub='agreed, no approved slot open';l.brief='Wants '+tl+' and agreed to come in, but no approved slot is open. Call '+n+' to arrange a time.';
+  l.call=[intro,[n,'Yes.'],['Assistant','When would you like to come in?'],[n,'Whenever the clinic has space.'],['Assistant','I don’t have an open slot right now. I’ll ask the clinic team to call you.']];
+  l.out={h:'Handed over to you: no approved slot open',w:'The assistant books only approved slots and none was free, so it passed the call to your team.',s:[['0:00','Answered'],['0:06','Said it’s an AI, said it’s recorded'],['0:20','Confirmed '+tl],['1:00','No approved slot open: handed over'],['1:30','Call ended']]}}
+ else if(o==='pbook'&&freeSlots(l).length){var sl=freeSlots(l)[0],sh=sl[0].split(',')[0];l.st='done';l.by=1;l.sub='toothache booked by the assistant';l.brief='Toothache. No swelling, fever or breathing trouble reported, which does not mean it can wait. Booked by the assistant for '+sh+'. Nothing needed from you.';l.f=[['Wants to come in','Earliest slot'],['Swelling, fever, breathing trouble','None, said so'],['Budget']];l.slot=sl[0];l.len='1:20';l.src={'Swelling, fever, breathing trouble':3,'Wants to come in':5};
+  l.call=[intro,[n,'Yes.'],['Assistant','Before I book: do you have swelling in your face or neck, a fever, or trouble breathing or swallowing?'],[n,'No, none of those.'],['Assistant','Thank you. The earliest slot is '+sh+' at Clinic 4. Shall I book it?'],[n,'Yes, please.'],['Assistant','Booked for '+sh+'. That doesn’t mean it can wait, so if it gets worse before then, please call the clinic. I can’t give medical advice. The clinic team can see this is a toothache and can change the booking.']];
+  l.cap=[null,null,null,'Swelling, fever, breathing trouble: none',null,'Agreed to the earliest slot',null];
+  l.out={h:'Toothache booked by the assistant: nothing needed from you',w:'The assistant asked about swelling, fever and breathing first. None was reported, which does not mean it can wait. It booked the earliest approved slot and gives no medical advice.',s:[['0:00','Answered'],['0:06','Said it’s an AI, said it’s recorded'],['0:20','Confirmed toothache'],['0:35','Asked about swelling, fever, breathing: none'],['0:55','Offered '+sh+', said yes, booked'],['1:20','Call ended, confirmation sent (sample)']]}}
+ else if(o==='pbook'){l.st='pain';l.sub='toothache, no approved slot open';l.brief='Toothache, no swelling, fever or breathing trouble, but no approved slot is open. Call first.';l.f=[['Wants to come in'],['Swelling, fever, breathing trouble','None, said so'],['Budget']];l.src={'Swelling, fever, breathing trouble':3};l.cap=[null,null,null,'Swelling, fever, breathing trouble: none'];
+  l.call=[intro,[n,'Yes.'],['Assistant','Before I book: do you have swelling in your face or neck, a fever, or trouble breathing or swallowing?'],[n,'No, none of those.'],['Assistant','I don’t have an open slot right now. I’ll ask the clinic team to call you first.']];
+  l.out={h:'Handed over to you: no approved slot open',w:'The assistant books only approved slots and none was free, so it passed the toothache to your team.',s:[['0:00','Answered'],['0:06','Said it’s an AI, said it’s recorded'],['0:35','Asked about swelling, fever, breathing: none'],['0:55','No approved slot open: handed over'],['1:20','Call ended']]}}
+ else if(o==='phuman'){l.st='pain';l.sub='asked for a person on the call: call now';l.brief='Toothache. Asked for a person on the call, so the assistant stopped and handed over. Call now.';l.f=[['Wants to come in'],['Swelling, fever, breathing trouble'],['Budget']];l.cap=[null,null,null,null];
+  l.call=[intro,[n,'Yes.'],['Assistant','Before I book: do you have swelling in your face or neck, a fever, or trouble breathing or swallowing?'],[n,'Can I just speak to someone?'],['Assistant','Of course. I’m passing you to the clinic team now and a person will call you straight away.']];
+  l.out={h:'Connected to a person: they asked',w:'The assistant stopped when they asked for a person and moved this to the top of your list.',s:[['0:00','Answered'],['0:06','Said it’s an AI, said it’s recorded'],['0:35','Asked for a person: stopped, moved to top'],['0:50','Call ended']]}}
+ else if(o==='pserious'){l.st='pain';l.sub='swelling or breathing trouble: call now';l.brief='Toothache with swelling, fever or trouble breathing. The assistant stopped and handed over. Call now.';l.f=[['Wants to come in'],['Swelling, fever, breathing trouble','Yes, said so'],['Budget']];l.src={'Swelling, fever, breathing trouble':3};l.cap=[null,null,null,'Swelling, fever, breathing trouble: yes'];
+  l.call=[intro,[n,'Yes.'],['Assistant','Before I book: do you have swelling in your face or neck, a fever, or trouble breathing or swallowing?'],[n,'Yes, my face is swollen and I have a fever.'],['Assistant','Thank you for telling me. I’m passing this to the clinic team now and a person will call you straight away. If breathing or swallowing is hard, please go to the nearest hospital now.']];
+  l.out={h:'Stopped: possible urgent toothache',w:'The assistant stopped at once and moved this to the top of your list. It gives no medical advice.',s:[['0:00','Answered'],['0:06','Said it’s an AI, said it’s recorded'],['0:35','Swelling and fever mentioned: stopped, moved to top'],['1:10','Call ended']]}}
+ else if(o==='consult'||o==='admin'){var ad=o==='admin',sh2=ad?2:0,sl=freeSlots(l)[0],sh=sl[0].split(',')[0];l.st='done';l.by=1;l.sub='booked by the assistant';l.brief='Wants '+tl+' and agreed to a consultation. Booked by the assistant for '+sh+'. Nothing needed from you.';l.f[0]=['Wants to come in',sl[1]];l.f[1]=['Agreed to book','Yes, said so'];l.slot=sl[0];l.src={'Wants to come in':3,'Agreed to book':5};l.len='1:50';
+  l.call=[intro,[n,'Yes.'],['Assistant','When would you like to come in?'],[n,sl[1]+'.'],['Assistant',sh+' is open at Clinic 4. Shall I book it?'],[n,'Yes, please book it.'],['Assistant','Booked for '+sh+'. The clinic team can change it if needed.']];
+  if(ad){l.call.splice(2,0,[n,'Before I decide: when are you open, and what does a first consultation cost?'],['Assistant','Clinic 4 is open 9 am to 7 pm, Monday to Saturday, and a first consultation is ₹500. Those are the clinic’s approved details, shown here as sample values.']);l.f.push(['Asked about','Hours and first consultation fee, answered'])}
+  l.src['Wants to come in']=3+sh2;l.src['Agreed to book']=5+sh2;if(ad)l.src['Asked about']=3;
+  l.cap=l.call.map(function(){return null});l.cap[3+sh2]='Wants to come in: '+sl[1];l.cap[5+sh2]='Agreed to book: yes';if(ad)l.cap[3]='Asked about: hours and fee, answered from clinic-approved details';
+  l.out={h:'Booked by the assistant: nothing needed from you',w:'A straightforward call: they agreed, the slot came from the clinic’s approved list, no treatment-price question, nothing clinical, no pain. You can change or cancel it.',s:[['0:00','Answered'],['0:06','Said it’s an AI, said it’s recorded'],['0:20','Confirmed '+tl]].concat(ad?[['0:35','Answered hours and fee from clinic-approved details']]:[]).concat([['0:50','Chose '+sl[1]],['1:20','Offered '+sh+', said yes, booked'],['1:50','Call ended, confirmation sent (sample)']])}} else if(o==='clinical'){l.st='needs';l.sub='asked which treatment';l.brief='Asked which treatment is right for them. That is a question for a dentist, so the assistant handed over. No slot is held.';l.f[1]=['Asked about','Which treatment is right'];l.src={'Asked about':3};l.cap=[null,null,null,'Asked about: which treatment is right'];
+  l.call=[intro,[n,'Yes.'],['Assistant','Is there anything you’d like to know first?'],[n,'Which treatment is right for me?'],['Assistant','That’s a question for a dentist. I’ll ask the clinic team to call you.']];
+  l.out={h:'Handed over to you: clinical question',w:'The assistant does not advise on treatment, so it stopped and passed the call to your team.',s:[['0:00','Answered'],['0:06','Said it’s an AI, said it’s recorded'],['0:20','Confirmed '+tl],['0:45','Clinical question: stopped, no slot held'],['1:30','Call ended']]}}
+ else if(o==='cost'){l.st='needs';l.sub='asked about cost';l.brief='Wants '+tl+', but asked about cost before anything else. No slot is held.';l.f[2]=['Budget','Asked about cost'];l.src={'Budget':3};l.cap=[null,null,null,'Worried about: cost'];
+  l.call=[intro,[n,'Yes.'],['Assistant','Is there anything you’d like to know first?'],[n,'How much will it cost? I want to know before I book.'],['Assistant','I can’t quote treatment prices, that depends on the dentist’s assessment. I’ll ask the clinic team to call you about the cost.']];
+  l.out={h:'Handed over to you: asked about cost',w:'The assistant does not quote treatment prices, so it stopped and passed the call to your team. No time was named, so no slot is held.',s:[['0:00','Answered'],['0:06','Said it’s an AI, said it’s recorded'],['0:20','Confirmed '+tl],['0:45','Cost question: stopped, no slot held'],['1:30','Call ended']]}}
+ else if(o==='pain'){l.st='pain';l.sub='severe pain on the call';l.brief='Said on the call that the pain is severe. Booking stopped. Call first.';l.f[2]=['Budget'];l.f[1]=['Seen a dentist before'];l.f[0]=['Wants to come in'];l.f.push(['Said about pain','Severe tooth pain']);l.src={'Said about pain':3};l.cap=[null,null,null,'Said about pain: severe'];
+  l.call=[intro,[n,'Yes.'],['Assistant','Is there anything else I should know?'],[n,'I have severe tooth pain right now.'],['Assistant','I’ll flag this for the clinic team to call you first. If your face is swelling, or breathing or swallowing is hard, please go to the nearest hospital now.']];
+  l.out={h:'Stopped: severe pain',w:'The assistant stopped the routine flow and moved this to the top of your list.',s:[['0:00','Answered'],['0:06','Said it’s an AI, said it’s recorded'],['0:45','Severe pain mentioned: stopped, moved to top'],['1:30','Call ended']]}}
+ else if(o==='unr'){l.st='unr';l.sub='2 tries, no answer';l.how='AI call, 2 tries, no answer';l.brief='Asked to be contacted. Two calls went unanswered. A person should try once.';
+  l.out={h:'Not reached after two tries',w:'No voicemail was left and no third call will be made.',s:[['+2 min','Call 1, rang out'],['+32 min','Call 2, rang out'],['+33 min','Moved to your list']]}}
+ else{l.st='needs';l.sub='asked for a person';l.brief='Started the AI call and asked for a person. Nothing else was asked.';
+  l.call=[intro,[n,'I’d rather speak to a person.'],['Assistant','Of course. I’ll ask the clinic team to call you.']];
+  l.out={h:'Handed over to you: asked for a person',w:'The assistant stopped at once, as promised.',s:[['0:00','Answered'],['0:06','Said it’s an AI'],['0:20','Asked for a person: handed over']]}}
+}
+function nxHtml(l,A){var n=l.n,sh=l.slot?l.slot.split(',')[0]:'',a,o='Unassigned',w='Waiting since '+l.tm;
+ if(l.st==='pain')a='Call '+n+' now. Pain comes first.';
+ else if(l.st==='needs'&&l.held)a='Call '+n+' about cost, then accept or release '+sh+'.';
+ else if(l.st==='needs'&&/cost/.test(l.sub))a='Call '+n+' about treatment cost.';
+ else if(l.st==='needs'&&/which treatment/.test(l.sub))a='Call '+n+'. They asked which treatment is right.';
+ else if(l.st==='needs'&&/person/.test(l.sub))a='Call '+n+' back. They asked for a person.';
+ else if(l.st==='pend'){a='Nothing yet. The assistant calls in about 2 minutes.';o='Assistant'}
+ else if(l.st==='needs')a='Call '+n+' to arrange a time.';
+ else if(l.st==='sched'){a='Nothing needed. The assistant calls on '+l.sched+'.';o='Assistant';w='Requested at '+l.tm}
+ else if(l.st==='unr')a='Call '+n+' once. Two assistant tries got no answer.';
+ else if(l.st==='calling'){a='You are calling '+n+'. Book a time or mark no answer.';o='You'}
+ else if(l.st==='done'){a='Nothing needed from you. '+(l.by?'Booked by the assistant for ':'Booked for ')+sh+'.';o=l.by?'Assistant':'You';w=''}
+ else{a='Nothing needed. Closed, not reached.';o='No one';w=''}
+ return '<div class="nx'+(l.st==='done'||l.st==='closed'||l.st==='sched'||l.st==='pend'?' ok':'')+'"><small>Next action</small><b>'+esc(a)+'</b><p>Owner: '+o+(w?' · '+esc(w):'')+'</p>'+A+'</div><p class="note" style="margin-top:-10px">The next action comes first, with its buttons, so a person knows what to do before reading anything else. Detail and the call follow below.</p>'}
+/* desk */
+function outHtml(l){var o=l.out;if(!o)return'';return '<div class="out"><b>'+esc(o.h)+'</b><p>'+esc(o.w)+'</p><ol>'+o.s.map(function(s){return '<li><span>'+esc(s[0])+'</span>'+esc(s[1])+'</li>'}).join('')+'</ol></div><p class="note" style="margin-top:-10px">Why it stopped comes first, before any transcript. She never has to guess what happened.</p>'}
+function render(){var h='<h2 class="sr" style="display:none"></h2>';leads.forEach(function(x){if(x.st==='sched'&&x.ts<=Date.now()){applyOut(x,x.pend||'cost');x.how='AI call at the scheduled time'}});
+ var needs=function(l){return l.st!=='done'&&l.st!=='closed'&&l.st!=='sched'&&l.st!=='pend'};var rank=function(l){return l.st==='pain'?0:needs(l)?1:(l.st==='sched'||l.st==='pend')?2:3};var nd=leads.filter(needs).length;
+ $('#ft').innerHTML=[['all','All · '+leads.length],['need','Needs you · '+nd]].map(function(f){return '<button data-f="'+f[0]+'" aria-pressed="'+(filt===f[0])+'">'+f[1]+'</button>'}).join('');
+ $$('#ft button').forEach(function(b){b.onclick=function(){filt=b.dataset.f;render()}});
+ var vis=leads.filter(function(l){return filt==='all'||needs(l)}).sort(function(a,b){return rank(a)-rank(b)||(rank(a)===2?((a.ts||0)-(b.ts||0)||a.at-b.at):a.at-b.at)});
+ if(!vis.some(function(l){return l.id===sel}))sel=vis.length?vis[0].id:null;
+ $('#ql').innerHTML=vis.map(function(l){return '<button class="qi'+(l.id===sel?' on':'')+'" data-id="'+l.id+'"><div class="r"><b>'+esc(l.n)+'</b>'+tag(l)+'</div><small>'+esc(l.t)+', '+esc(l.tm)+'. '+esc(l.sub)+'</small></button>'}).join('');
+ $$('.qi').forEach(function(b){b.onclick=function(){stop();sel=+b.dataset.id;render();if(innerWidth<=860)$('#sheet').scrollIntoView()}});
+ var l=get(sel);if(!l){$('#sheet').innerHTML='<h1>Nothing needs you.</h1><p class="brief">Every enquiry is still under All.</p>';return}
+ var rows=[['Asked for',l.t],['Nearest clinic',l.clinic],['Mobile',l.phone||'Not given'],['Reached by',l.how],['Owner',(l.st==='calling'||l.owner)?'You':(l.st==='sched'||(l.st==='done'&&l.by))?'Assistant':'Unassigned']].map(function(r){return '<div><span class="k">'+r[0]+'</span><span>'+esc(r[1])+'</span></div>'});
+ l.f.forEach(function(f){rows.push('<div'+(l.src&&l.src[f[0]]!=null&&f[1]?' class="src" data-s="'+l.src[f[0]]+'" tabindex="0" role="button"':'')+'><span class="k">'+f[0]+'</span>'+(f[1]?'<span>'+esc(f[1])+'</span>':'<span class="unk">Not known</span>')+'</div>')});
+ h='<div class="hd"><h1>'+esc(l.n)+', '+esc(l.t.toLowerCase())+'</h1>'+tag(l)+'</div><p class="brief">'+esc(l.brief)+'</p><p class="note" style="margin:-10px 0 18px">One sentence on top. She reads this, calls, and starts from the third question, not the first.</p>@@ACT@@'+outHtml(l)+'<div class="rows">'+rows.join('')+'</div><p class="note">Every row is something staff write down by hand after a callback. Tap a row to see the exact moment in the call it came from. Unknowns say “Not known” and are never guessed.</p>';
+ if(l.st==='done')h+='<div class="held"><b>Booked'+(l.by?' by the assistant':'')+'</b>'+esc(l.slot)+'. Confirmation sent (sample).'+(l.by?' Nothing for you to do.':'')+'</div>'+(l.by?'<p class="note" style="margin-top:-12px">Routine calls are booked straight away, which is the point of the assistant. You see every one and can change or cancel it.</p>':'');
+ else if(l.st==='closed')h+='<div class="held none"><b>Closed, not reached</b>Two assistant tries and one from you, no answer. No further calls are made. Reopen it if '+esc(l.n)+' gets in touch.</div>';
+ else if(l.held&&l.slot)h+='<div class="held"><b>Slot held, not booked</b>'+esc(l.slot)+'. Held for '+esc(l.n)+' until you accept. Nothing is promised.</div><p class="note" style="margin-top:-12px">The bot never promises what the clinic hasn’t agreed to.</p>';
+ else h+='<div class="held none"><b>No slot held</b>Nothing is held for '+esc(l.n)+'.</div>';
+ if(l.call)h+='<div class="player"><div class="mt" role="group" aria-label="How to review the call"><button id="m1" aria-pressed="'+(cm==='listen')+'">Listen</button><button id="m2" aria-pressed="'+(cm==='read')+'">Read</button></div><div class="pl" style="display:'+(cm==='listen'?'flex':'none')+'"><button class="play" id="play" aria-label="Play call">Play</button><div class="bar"><i id="fill"></i></div><small>'+l.len+'</small></div><p class="cap" id="cap" style="display:'+(cm==='listen'?'block':'none')+'"></p><div class="tr" id="tr" style="display:'+(cm==='read'?'block':'none')+'">'+l.call.map(function(x,i){var c=l.cap&&l.cap[i];return '<p><b>'+esc(x[0])+'</b>'+esc(x[1])+(c?'<em class="cp">Captured: '+esc(c)+'</em>':'')+'</p>'}).join('')+'</div></div><p class="note">Two ways in: listen when there’s time, read when there isn’t. The first time a sheet is wrong, staff stop trusting it unless they can check.</p>';
+ else h+='<div class="held none"><b>No call</b>'+(l.st==='pain'?'They asked for a person, so no assistant call was made.':l.st==='unr'?'Nothing connected after two tries.':l.st==='sched'?'Not yet. The assistant calls on '+esc(l.sched)+'.':l.st==='pend'?'Not yet. The assistant calls in about 2 minutes.':'No call made.')+'</div>';
+ var hS=h;h='<div class="acts">';
+ if(l.st==='needs'&&l.held)h+='<button class="btn" id="ac">Accept and confirm</button><button class="btn alt" id="ca">I’ll call '+esc(l.n)+'</button><button class="btn alt" id="rl">Release slot</button>';
+ else if(l.st==='needs'||l.st==='pain'||l.st==='unr')h+='<button class="btn" id="ca">I’ll call '+esc(l.n)+'</button>';
+ else if(l.st==='done')h+='<button class="btn alt" id="chg">Change or cancel</button>';
+ else if(l.st==='calling'){var fr=freeSlots(l);h+=(l.slot?'<button class="btn" id="bk">Book '+esc(l.slot)+' and close</button>':fr.length?'<select id="bsl" style="width:auto;margin-right:8px">'+fr.map(function(x){return '<option>'+esc(x[0])+'</option>'}).join('')+'</select><button class="btn" id="bk">Book and close</button>':'')+'<button class="btn alt" id="na">No answer</button>'}
+ else if(l.st==='closed')h+='<button class="btn alt" id="ro">Reopen</button>';
+ else if(l.st==='sched')h+='<button class="btn" id="cn">Call now instead</button><button class="btn alt" id="ff">Skip to the call time (demo only)</button>';
+ h+='</div><div id="chgp" class="demo" style="display:none;margin-top:14px"><label for="nslot">Move to another slot</label><select id="nslot">'+freeSlots(l).map(function(x){return '<option>'+esc(x[0])+'</option>'}).join('')+'</select><div class="acts"><button class="btn" id="mv">Change slot</button><button class="btn alt" id="cx">Cancel booking</button></div></div>';
+ h=hS.replace('@@ACT@@',nxHtml(l,h));
+ var c={n:leads.length,w:0,d:0,u:0,a:0};leads.forEach(function(x){if(x.st==='done'){c.d++;if(x.by)c.a++}if(needs(x))c.w++});
+ h+='<div class="stats"><div><strong>'+c.n+'</strong><span>Enquiries today</span></div><div><strong>'+c.w+'</strong><span>Need you</span></div><div><strong>'+c.d+'</strong><span>Booked ('+c.a+' by the assistant)</span></div><div><strong>After visits</strong><span>Attended per 100 enquiries</span></div></div><p class="note">Booked isn’t the goal, an attended visit is. That can only be counted after the visits, so it’s the number the pilot is judged on. Calls within 5 minutes is deliberately ignored: the keen leads may simply have been called first.</p>';
+ $('#sheet').innerHTML=h;var b;
+ if(b=$('#play'))b.onclick=function(){play(l)};if(b=$('#m1'))b.onclick=function(){stop();cm='listen';render()};if(b=$('#m2'))b.onclick=function(){stop();cm='read';render()};
+ $$('.src').forEach(function(r){r.onclick=function(){var si=+r.dataset.s;stop();cm='read';render();var ps=$$('.tr p');ps.forEach(function(p,k){p.classList.toggle('on',k===si)});ps[si].scrollIntoView({block:'nearest'})}});
+ if(b=$('#ac'))b.onclick=function(){l.st='done';l.sub='slot accepted';render();toast('Accepted. Confirmation sent to '+l.n+' (sample).')};
+ if(b=$('#rl'))b.onclick=function(){l.held=0;l.slot=null;l.brief=l.brief.replace(/\s?[^.]*\bheld\b[^.]*\./,'');l.sub='slot released';if(l.out){l.out.w='The assistant does not quote treatment prices, so it stopped and passed the call to your team. You released the slot.';l.out.s=l.out.s.map(function(x){return [x[0],x[1].replace(/, slot held for you|, held [A-Za-z]+ \d+:\d+/,'')]}).filter(function(x){return !/slot held/i.test(x[1])});l.out.s.push(['Now','You released the slot'])}render();toast('Slot released.')};
+ if(b=$('#ca'))b.onclick=function(){l.st='calling';l.sub='you are calling';render()};
+ if(b=$('#chg'))b.onclick=function(){$('#chgp').style.display='block';$('#chgp').scrollIntoView({block:'nearest'})};
+ if(b=$('#mv'))b.onclick=function(){var o=l.slot,nw=$('#nslot').value;if(!nw||nw===o)return;l.slot=nw;l.sub='slot changed by you';if(o)l.brief=l.brief.split(o.split(',')[0]).join(nw.split(',')[0]);if(l.out)l.out.s.push(['Now','You changed the slot to '+nw.split(',')[0]]);render();toast('Slot changed. New confirmation sent (sample).')};
+ if(b=$('#cx'))b.onclick=function(){l.st='needs';l.slot=null;l.by=0;l.sub='booking cancelled, call back';l.brief='Booking cancelled by you. Call '+l.n+' to arrange another time.';l.out={h:'Booking cancelled by you',w:'The assistant had booked this and you cancelled it. It is back in your list.',s:(l.out?l.out.s.filter(function(x){return !/book|confirm/i.test(x[1])}):[]).concat([['Now','You cancelled the booking']])};render();toast('Booking cancelled. It is back in your list.')};
+ if(b=$('#bk'))b.onclick=function(){var sl=l.slot||($('#bsl')&&$('#bsl').value);if(!sl)return;l.st='done';l.held=0;l.sub='booked by you';l.slot=sl;render();toast('Booked '+sl.split(',')[0]+'. Confirmation sent (sample).')};
+ if(b=$('#cn'))b.onclick=function(){applyOut(l,l.pend||'cost');l.how='AI call, started early at your request';render();toast('The assistant is calling '+l.n+' now (sample).')};
+ if(b=$('#ff'))b.onclick=function(){applyOut(l,l.pend||'cost');l.how='AI call at the scheduled time';render();toast('Call time reached (sample).')};
+ if(b=$('#ro'))b.onclick=function(){l.st='needs';l.sub='reopened';render()};
+ if(b=$('#na'))b.onclick=function(){l.st='closed';l.held=0;l.slot=null;l.sub='closed: your try, no answer';if(l.out){l.out.s.push(['Now','Your call: no answer, closed'])}render();toast('Closed. No further calls.')};
+}
+show(location.hash==='#desk'?'b':'a');
+})();
+</script>
+</body></html>
